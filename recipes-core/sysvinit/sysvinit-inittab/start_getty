@@ -31,10 +31,11 @@ case $(readlink -f "${getty}") in
     */busybox*)
         ;;
     *)
+        getty_options="--noclear"
         if [ -x "/usr/bin/setsid" ] ; then
             setsid="/usr/bin/setsid"
         fi
         ;;
 esac
 
-${setsid:-} ${getty} -L $SPEED $CONSOLE $TERM
+${setsid:-} ${getty} ${getty_options:-} -L $SPEED $CONSOLE $TERM
