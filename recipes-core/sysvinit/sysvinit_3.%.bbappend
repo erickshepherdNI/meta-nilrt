@@ -2,7 +2,9 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 DEPENDS += "shadow-native pseudo-native niacctbase"
 
-SRC_URI += "file://initscript"
+SRC_URI += "file://initscript \
+            file://0001-init-preserve-fallback-console-output.patch \
+"
 
 
 do_install:append() {
