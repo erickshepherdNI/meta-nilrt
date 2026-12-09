@@ -75,6 +75,7 @@ RDEPENDS:${PN} += "\
 	openssh-sftp-server \
 	openssh-ssh \
 	openssh-sshd \
+	openssl-ossl-module-fips \
 	openvpn \
 	opkg \
 	opkg-keyrings \
