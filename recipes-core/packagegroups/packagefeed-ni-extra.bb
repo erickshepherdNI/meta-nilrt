@@ -184,7 +184,7 @@ RDEPENDS:${PN} += "\
 	lzop \
 	nspr \
 	nss \
-	nss-myhostname \
+	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'libnss-myhostname', 'nss-myhostname', d)} \
 	pinentry \
 	ptest-runner \
 "
