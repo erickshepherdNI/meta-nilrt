@@ -6,6 +6,8 @@
 
 inherit ptest
 
+PTESTS_FAST += "${PN}"
+
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI:append = "\
@@ -14,12 +16,13 @@ SRC_URI:append = "\
 "
 
 do_compile_ptest:append() {
-	${CC} ${CFLAGS} -I${S} -o ${WORKDIR}/makedumpfile-is-kernel-supported ${WORKDIR}/makedumpfile-is-kernel-supported.c ${LDFLAGS}
+	cp ${UNPACKDIR}/makedumpfile-is-kernel-supported.c ${B}/
+	${CC} ${CFLAGS} -I${S} -o ${B}/makedumpfile-is-kernel-supported ${B}/makedumpfile-is-kernel-supported.c ${LDFLAGS}
 }
 
 do_install_ptest:append() {
-	install -m 0755 ${WORKDIR}/run-ptest ${D}${PTEST_PATH}
-	install -m 0755 ${WORKDIR}/makedumpfile-is-kernel-supported ${D}${PTEST_PATH}
+	install -m 0755 ${UNPACKDIR}/run-ptest ${D}${PTEST_PATH}
+	install -m 0755 ${B}/makedumpfile-is-kernel-supported ${D}${PTEST_PATH}
 }
 
 RDEPENDS:${PN}-ptest += " bash "
