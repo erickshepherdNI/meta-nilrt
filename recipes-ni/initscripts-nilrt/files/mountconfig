@@ -6,7 +6,10 @@ partition_label="boot-config"
 volume_label="config"
 volume_number="3"
 mount_point="/etc/natinst/share"
-mount_args="-o sync"
+# U-Boot must read ni-rt.ini from this volume, but it only supports LZO/zlib.
+# Force a compressor it understands so a kernel-created superblock doesn't
+# default to zstd.
+mount_args="-o sync,compr=lzo"
 RESTORECON="/sbin/restorecon"
 
 if [ -e /etc/init.d/mountutils ] ; then
